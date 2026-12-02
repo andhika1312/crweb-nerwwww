@@ -1,25 +1,56 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script></head><body>
-<nav id="nv" hidden><b>DASHBOARD CULTURE RP V2</b><span class="sp"></span><button class="btn g" id="out">Keluar</button></nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><style>
+#nv{position:fixed;inset:0 auto 0 0;width:236px;display:flex;flex-direction:column;gap:4px;padding:20px 14px;background:#0f0a1b;border-right:1px solid var(--l);z-index:9;overflow-y:auto}
+#nv .br{padding:4px 10px 18px;font-weight:800;line-height:1.25}#nv .br small{display:block;color:#8d7fb0;font-weight:500;margin-top:2px}
+#nv [data-pg]{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:none;border:0;border-left:3px solid transparent;color:#b9aedb;padding:11px 12px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+#nv [data-pg]:hover{background:#1c1330;color:#fff}#nv [data-pg].on{background:#2a1d44;color:#fff;border-left-color:var(--p)}
+#nv i{font-style:normal;font-size:11px;background:var(--p);color:#fff;padding:1px 8px;border-radius:99px}
+#nv .btn{margin-top:auto}
+#mn{margin-left:236px;padding:28px clamp(16px,3vw,40px) 60px}#mn .pg{padding:0;max-width:1080px}
+.ph{margin-bottom:22px}.ph h2{font-size:26px;margin:0 0 4px}.ph p{color:#9a8dbd}
+.bt{font-size:15px;margin-bottom:12px;color:#e5deff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px;align-items:start}
+.fg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0 12px}
+#mn .card{transition:none}#mn .card:hover{transform:none;box-shadow:none;border-color:var(--l)}
+#mn .stat b{font-size:26px}
+th{color:#8d7fb0;font-size:12px;font-weight:600}small{color:#8d7fb0}
+.bd{padding:2px 10px;border-radius:99px;font-size:12px;white-space:nowrap}.bd.in{background:#22c55e26;color:#86efac}.bd.out{background:#ef444426;color:#fca5a5}.st.wt{background:#f59e0b26;color:#fcd34d}
+.lgd{font-size:12px;color:#aaa}.lgd i{display:inline-block;width:9px;height:9px;border-radius:3px;margin:0 5px 0 12px}
+.chips{display:flex;gap:6px}.chips button{background:#1c1330;color:#b9aedb;border:1px solid var(--l);border-radius:99px;padding:5px 14px;font:inherit;font-size:13px;cursor:pointer}.chips button.on{background:var(--p);border-color:var(--p);color:#fff}
+@media(max-width:860px){#nv{position:sticky;top:0;inset:auto;width:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid var(--l)}#nv .br{display:none}#nv [data-pg]{white-space:nowrap;border-left:0;border-bottom:3px solid transparent}#nv [data-pg].on{border-bottom-color:var(--p)}#nv .btn{margin:0 0 0 auto}#mn{margin-left:0}}
+</style>
+</head><body>
+<aside id="nv" hidden><div class="br">CULTURE RP V2<small>Dashboard admin</small></div>
+<button data-pg="ringkasan">Ringkasan</button><button data-pg="server">Server</button><button data-pg="pendaftaran">Pendaftaran</button><button data-pg="konten">Konten</button><button data-pg="keuangan">Keuangan</button><button data-pg="order">Order <i id="bo" hidden></i></button>
+<button class="btn g" id="out">Keluar</button></aside>
 <section id="nf"><h2>404</h2><p>Halaman tidak ditemukan.</p></section>
 <section id="lg" hidden><form id="fl" style="max-width:340px"><label>Email<input name="e" type="email"></label><label>Password<input name="p" type="password"></label><button class="btn">Masuk</button><p id="er" style="color:#fca5a5;margin-top:12px;line-height:1.5;word-break:break-all"></p></form></section>
-<main id="mn" hidden>
-<section><h2>Server</h2><div class="row"><div class="card stat"><b id="sp">-</b>Pemain</div><div class="card stat"><b id="sd">-</b>Member Discord</div></div>
-<div class="card" style="margin-top:12px"><b>Pemain di kota</b><table id="pl"></table></div>
-<div class="card" style="margin-top:12px"><div class="row"><button class="btn" onclick="fv('logs')">Log kota</button><button class="btn" onclick="fv('bans')">Daftar ban</button><input id="pi" placeholder="ID pemain" style="width:140px;margin:0"><button class="btn g" onclick="pk($('#pi').value,'inventory')">Inventory</button><button class="btn g" onclick="pk($('#pi').value,'coin')">Koin</button></div><div id="po" style="margin-top:12px;overflow:auto"></div></div></section>
-<section><h2>Whitelist & webhook</h2><div class="row" style="align-items:start"><form id="ft"><label>Nama whitelist<input name="n" required></label><label>Webhook Discord<input name="w" required></label><button class="btn">Tambah whitelist</button></form>
-<form id="fw"><label>Webhook khusus<select name="i"><option value="admin_recruit">Pendaftaran admin</option><option value="orders">Order donasi</option></select></label><label>URL webhook<input name="w" required></label><button class="btn">Simpan</button></form>
-<button class="btn g" id="seed">Isi 6 whitelist awal</button></div><div id="tl" class="grid" style="margin-top:14px"></div><div id="ar" class="card" style="margin-top:14px"></div></section>
+<main id="mn" hidden><header class="ph"><h2 id="pt"></h2><p id="ps"></p></header>
 
-<section><h2>Konten aturan</h2><form id="fc"><label>Halaman<select name="k"><option value="rp">Peraturan Roleplay</option><option value="kota">Peraturan Kota</option><option value="bahasa">Bahasa Dasar RP</option><option value="donasi">Ketentuan Donasi</option></select></label><label>Judul<input name="t" required></label><label>Isi (satu baris = satu poin)<textarea name="b" style="min-height:180px" required></textarea></label><button class="btn">Simpan konten</button></form></section>
-<section><h2>Blacklist</h2><form id="fb"><label>Nama pemain<input name="name" required></label><label>Alasan<input name="reason" required></label><button class="btn">Tambah</button></form><div class="card" style="margin-top:12px"><table id="bl"></table></div></section>
+<section class="pg" id="pg-ringkasan"><div class="grid"><div class="card stat"><b id="sp">-</b>Pemain online</div><div class="card stat"><b id="sd">-</b>Member Discord</div><div class="card stat"><b id="kp">0</b>Order menunggu</div><div class="card stat"><b id="ks">-</b>Kas rupiah / dolar</div></div>
+<div class="two"><div class="card"><h3 class="bt">Order terbaru</h3><table id="ro"></table></div><div class="card"><h3 class="bt">Transaksi terbaru</h3><table id="rf"></table></div></div></section>
 
+<section class="pg" id="pg-server" hidden><div class="card"><h3 class="bt">Pemain di kota</h3><table id="pl"></table></div>
+<div class="card" style="margin-top:14px"><h3 class="bt">Alat server</h3><div class="row"><button class="btn" onclick="fv('logs')">Log kota</button><button class="btn" onclick="fv('bans')">Daftar ban</button><input id="pi" placeholder="ID pemain" style="width:140px;margin:0"><button class="btn g" onclick="pk($('#pi').value,'inventory')">Inventory</button><button class="btn g" onclick="pk($('#pi').value,'coin')">Koin</button></div><div id="po" style="margin-top:12px;overflow:auto"></div></div></section>
 
-<section><h2>Keuangan</h2><div class="row" id="fn"></div><div class="card" style="margin-top:12px;overflow:auto"><svg id="fg" viewBox="0 0 720 210" style="width:100%;min-width:560px"></svg></div><div class="card" style="margin-top:12px;overflow:auto"><table id="fr"></table></div></section>
-<section><h2>Order</h2><div class="card" style="overflow:auto"><table id="od"></table></div></section>
-<section><h2>Pendaftar</h2><div class="card"><table id="ap"></table></div></section></main>
+<section class="pg" id="pg-pendaftaran" hidden><div class="two" style="margin-top:0"><form id="ft"><h3 class="bt">Tambah whitelist</h3><label>Nama whitelist<input name="n" required></label><label>Webhook Discord<input name="w" required></label><button class="btn">Tambah whitelist</button></form>
+<form id="fw"><h3 class="bt">Webhook khusus</h3><label>Jenis<select name="i"><option value="admin_recruit">Pendaftaran admin</option><option value="orders">Order donasi</option><option value="finance">Kas masuk &amp; keluar</option></select></label><label>URL webhook<input name="w" required></label><button class="btn">Simpan</button></form></div>
+<div class="row" style="margin:14px 0"><button class="btn g" id="seed">Isi 6 whitelist awal</button></div>
+<div id="tl" class="grid"></div><div id="ar" class="card" style="margin-top:14px"></div>
+<div class="card" style="margin-top:14px;overflow:auto"><h3 class="bt">Pendaftar</h3><table id="ap"></table></div></section>
+
+<section class="pg" id="pg-konten" hidden><div class="two" style="margin-top:0"><form id="fc"><h3 class="bt">Aturan</h3><label>Halaman<select name="k"><option value="rp">Peraturan Roleplay</option><option value="kota">Peraturan Kota</option><option value="bahasa">Bahasa Dasar RP</option><option value="donasi">Ketentuan Donasi</option></select></label><label>Judul<input name="t" required></label><label>Isi (satu baris = satu poin)<textarea name="b" style="min-height:180px" required></textarea></label><button class="btn">Simpan konten</button></form>
+<div><form id="fb"><h3 class="bt">Blacklist</h3><label>Nama pemain<input name="name" required></label><label>Alasan<input name="reason" required></label><button class="btn">Tambah</button></form><div class="card" style="margin-top:14px;overflow:auto"><table id="bl"></table></div></div></div></section>
+
+<section class="pg" id="pg-keuangan" hidden><div class="grid" id="fn"></div>
+<div class="card" style="margin-top:14px;overflow:auto"><div class="row" style="justify-content:space-between"><h3 class="bt">14 hari terakhir</h3><div class="chips" id="fk"><button data-c="IDR" class="on">Rupiah</button><button data-c="USD">Dolar</button></div><span class="lgd"><i style="background:#8b5cf6"></i>Pemasukan <i style="background:#f87171"></i>Pengeluaran</span></div><svg id="fg" viewBox="0 0 720 210" style="width:100%;min-width:560px"></svg></div>
+<form id="ff" style="margin-top:14px"><h3 class="bt" id="fh">Tambah transaksi</h3><input type="hidden" name="eid"><div class="fg4"><label>Jenis<select name="t"><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select></label><label>Jumlah (Rp)<input name="a" type="number" min="1" step="1" required></label><label>Tanggal<input name="d" type="date" required></label><label>Kas<select name="m"><option value="IDR">Rupiah</option><option value="USD">Dolar</option></select></label><label>Kategori<select name="c"><option>Donasi</option><option>Operasional</option><option>Gaji &amp; hadiah</option><option>Event</option><option>Lainnya</option></select></label></div><label>Keterangan (untuk apa uang ini)<input name="n" maxlength="200" required></label><div class="row"><button class="btn" id="fs">Simpan transaksi</button><button type="button" class="btn g" id="fx" hidden>Batal</button></div></form>
+<div class="card" style="margin-top:14px;overflow:auto"><div class="row" style="justify-content:space-between"><h3 class="bt">Riwayat</h3><div class="chips" id="fq"><button data-f="all" class="on">Semua</button><button data-f="in">Pemasukan</button><button data-f="out">Pengeluaran</button></div></div><table id="fr"></table></div></section>
+
+<section class="pg" id="pg-order" hidden><div class="card" style="overflow:auto"><table id="od"></table></div></section>
+</main>
 <script src="config.js"></script><script src="common.js"></script><script>
 const rp=a=>'Rp'+Number(a).toLocaleString('id-ID');
 const er=t=>$('#er').textContent=t;
@@ -27,14 +58,14 @@ const EM={'auth/invalid-credential':'Email atau password salah, atau akun belum 
 $('#fl').onsubmit=e=>{e.preventDefault();er('Memproses...');auth.signInWithEmailAndPassword(e.target.e.value,e.target.p.value).catch(x=>er(EM[x.code]||x.code+': '+x.message))};
 function gate(u){$('#mn').hidden=$('#lg').hidden=$('#nv').hidden=true;$('#nf').hidden=false;if(!u){if(location.hash=='#masuk'){$('#lg').hidden=false;$('#nf').hidden=true}return}
  db.doc('admins/'+u.uid).get().then(x=>{if(!x.exists){er('Login berhasil, tapi akun ini belum jadi admin. Di Firestore buat koleksi "admins" dengan Document ID: '+u.uid);auth.signOut();return}er('');document.title='Dashboard';$('#nf').hidden=true;$('#mn').hidden=$('#nv').hidden=false;init()}).catch(x=>{er('Gagal membaca Firestore ('+x.code+'). Pastikan Firestore Database sudah dibuat dan project ID di config.js benar.');auth.signOut()})}
-auth.onAuthStateChanged(gate);addEventListener('hashchange',()=>{if(!auth.currentUser)gate(null)});
-function init(){lists();
+auth.onAuthStateChanged(gate);addEventListener('hashchange',()=>auth.currentUser?go(location.hash.slice(1)):gate(null));
+function init(){go(location.hash.slice(1));lists();
  db.collection('types').onSnapshot(s=>$('#tl').innerHTML=s.docs.map(d=>{const o=d.data().open!==false;return`<div class="card">${d.data().name}<br><button class="btn ${o?'':'g'}" style="margin:8px 0" onclick="tg('types','${d.id}',${o})">${o?'Dibuka':'Ditutup'}</button><br><a href="#" onclick="rm('types','${d.id}');rm('secrets','${d.id}');return false">hapus</a></div>`}).join(''));
  db.doc('settings/admin_recruit').onSnapshot(d=>{const o=!d.exists||d.data().open!==false;$('#ar').innerHTML=`Pendaftaran tim admin: <b>${o?'Dibuka':'Ditutup'}</b> <button class="btn ${o?'':'g'}" onclick="tg('settings','admin_recruit',${o})">${o?'Tutup':'Buka'}</button>`});
  db.collection('apps').onSnapshot(s=>$('#ap').innerHTML=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.createdAt-a.createdAt).map(a=>`<tr><td><b>${E(a.typeName)}</b><br>${new Date(a.createdAt).toLocaleDateString('id-ID')}</td><td>${Object.entries(a.data).map(([k,v])=>`${E(k)}: ${E(v)}`).join('<br>')}</td><td><select onchange="db.doc('apps/${a.id}').update({status:this.value})">${['baru','diterima','ditolak'].map(x=>`<option ${x==a.status?'selected':''}>${x}</option>`).join('')}</select> <a href="#" onclick="rm('apps','${a.id}');return false">hapus</a></td></tr>`).join(''));
  db.collection('orders').onSnapshot(s=>{OD=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>b.createdAt-a.createdAt);ro()});
  db.collection('claims').onSnapshot(s=>{CL={};s.docs.forEach(x=>CL[x.data().orderId]=x.id+(x.data().claimed?' (terpakai)':''));ro()});
- db.collection('finance').onSnapshot(s=>fin(s.docs.map(x=>x.data())));
+ db.collection('finance').onSnapshot(s=>fin(s.docs.map(x=>({id:x.id,...x.data()}))));
  sv();setInterval(sv,20000)}
 const tg=(c,i,o)=>db.doc(c+'/'+i).set({open:!o},{merge:true});
 const rm=(c,i)=>confirm('Hapus?')&&db.doc(c+'/'+i).delete();
@@ -49,13 +80,41 @@ function lists(){lst('blacklist','#bl',(b,x)=>`<tr><td>${b.name}</td><td>${b.rea
 const fc=$('#fc');const fill=()=>db.doc('content/'+fc.k.value).get().then(x=>{const v=x.exists?x.data():DEF[fc.k.value];fc.t.value=v.title;fc.b.value=v.body});
 fc.k.onchange=fill;fill().catch(()=>{});fc.onsubmit=async e=>{e.preventDefault();await db.doc('content/'+fc.k.value).set({title:fc.t.value,body:fc.b.value});alert('Tersimpan')};
 let OD=[],CL={};
-function ro(){$('#od').innerHTML='<tr><th>Order</th><th>Pemesan</th><th>Pesanan</th><th>Total</th><th>Status</th><th>Kode claim</th><th></th></tr>'+OD.map(o=>`<tr><td>${o.id}</td><td>${E(o.name||'-')}</td><td>${(o.items||[]).map(i=>E(i.qty+'x '+i.name)).join(', ')}<br>${E(o.coins||0)} CR</td><td>${rp(o.total)}</td><td>${o.status}</td><td><b>${CL[o.id]||'-'}</b></td><td>${o.status=='menunggu pembayaran'?`<button class="btn" onclick="paid('${o.id}')">Sudah bayar</button> <a href="#" onclick="db.doc('orders/${o.id}').update({status:'dibatalkan'});return false">batal</a>`:''}</td></tr>`).join('')}
+function ro(){rr();$('#od').innerHTML='<tr><th>Order</th><th>Pemesan</th><th>Pesanan</th><th>Total</th><th>Status</th><th>Kode claim</th><th></th></tr>'+OD.map(o=>`<tr><td>${o.id}</td><td>${E(o.name||'-')}</td><td>${(o.items||[]).map(i=>E(i.qty+'x '+i.name)).join(', ')}<br>${E(o.coins||0)} CR</td><td>${rp(o.total)}</td><td>${sb(o.status)}</td><td><b>${CL[o.id]||'-'}</b></td><td>${o.status=='menunggu pembayaran'?`<button class="btn" onclick="paid('${o.id}')">Sudah bayar</button> <a href="#" onclick="db.doc('orders/${o.id}').update({status:'dibatalkan'});return false">batal</a>`:''}</td></tr>`).join('')}
 async function paid(id){if(!confirm('Pembayaran sudah masuk dan benar? Kode claim akan dibuat.'))return;const r=await api('paid',{id});alert(r.code?'Kode claim: '+r.code+' (juga dikirim ke webhook Discord)':'Gagal: '+(r.error||r.errorMessage||JSON.stringify(r)))}
-function fin(F){const k=t=>new Date(t).toLocaleDateString('en-CA'),now=Date.now(),sm=a=>a.reduce((x,f)=>x+f.total,0);
- const D=[...Array(14)].map((_,i)=>k(now-(13-i)*864e5)),V=D.map(x=>sm(F.filter(f=>k(f.ts)==x))),mx=Math.max(...V,1);
- $('#fn').innerHTML=[['Total pemasukan',sm(F)],['Hari ini',V[13]],['30 hari terakhir',sm(F.filter(f=>now-f.ts<30*864e5))]].map(([l,v])=>`<div class="card stat"><b>${rp(v)}</b>${l}</div>`).join('')+`<div class="card stat"><b>${F.length}</b>Transaksi</div>`;
- $('#fg').innerHTML=V.map((v,i)=>{const hh=v/mx*140;return`<rect x="${i*50+12}" y="${170-hh}" width="34" height="${hh}" rx="5" fill="#8b5cf6"/><text x="${i*50+29}" y="190" fill="#aaa" font-size="11" text-anchor="middle">${D[i].slice(5)}</text>${v?`<text x="${i*50+29}" y="${164-hh}" fill="#c4b5fd" font-size="10" text-anchor="middle">${Math.round(v/1000)}k</text>`:''}`}).join('');
- $('#fr').innerHTML='<tr><th>Tanggal</th><th>Pemesan</th><th>Order</th><th>Jumlah</th></tr>'+F.sort((a,b)=>b.ts-a.ts).slice(0,20).map(f=>`<tr><td>${new Date(f.ts).toLocaleDateString('id-ID')}</td><td>${E(f.name)}</td><td>${E(f.orderId)}</td><td>${rp(f.total)}</td></tr>`).join('')}
+const PG={ringkasan:['Ringkasan','Gambaran cepat kota dan keuanganmu.'],server:['Server','Pemain online, log, ban, inventory, dan koin.'],pendaftaran:['Pendaftaran','Whitelist, webhook, dan pendaftar masuk.'],konten:['Konten','Aturan kota dan blacklist.'],keuangan:['Keuangan','Catat pemasukan dan pengeluaran.'],order:['Order','Pesanan donasi dan kode claim.']};
+function go(p){if(!PG[p])p='ringkasan';document.querySelectorAll('.pg').forEach(s=>s.hidden=s.id!='pg-'+p);document.querySelectorAll('#nv [data-pg]').forEach(b=>b.classList.toggle('on',b.dataset.pg==p));$('#pt').textContent=PG[p][0];$('#ps').textContent=PG[p][1];history.replaceState(null,'','#'+p);scrollTo(0,0)}
+$('#nv').onclick=e=>{const b=e.target.closest('[data-pg]');if(b)go(b.dataset.pg)};
+$('#out').onclick=()=>auth.signOut();
+let FN=[],FT='all',FC='IDR';
+const td=()=>new Date().toLocaleDateString('en-CA'),isin=f=>(f.type||'in')=='in',ff=$('#ff'),X=ff.elements;
+const sb=s=>`<span class="st ${s=='berhasil'?'on':s=='dibatalkan'?'off':'wt'}">${E(s)}</span>`;
+const amt=f=>`<span style="color:${isin(f)?'#86efac':'#fca5a5'};white-space:nowrap">${isin(f)?'+':'-'}${mny(f)}</span>`;
+X.d.value=td();
+const usd=v=>'$'+Number(v).toLocaleString('en-US'),mny=f=>f.cur=='USD'?usd(f.total):rp(f.total);
+function fm(e){$('#fs').textContent=e?'Perbarui transaksi':'Simpan transaksi';$('#fx').hidden=!e;$('#fh').textContent=e?'Ubah transaksi':'Tambah transaksi'}
+function fr0(){ff.reset();X.eid.value='';X.d.value=td();fm(0)}
+function fe(id){const f=FN.find(x=>x.id==id);if(!f)return;X.eid.value=id;X.t.value=isin(f)?'in':'out';X.a.value=f.total;X.d.value=new Date(f.ts).toLocaleDateString('en-CA');X.n.value=f.note||f.name||'';X.c.value=f.cat||'Lainnya';X.m.value=f.cur=='USD'?'USD':'IDR';fm(1);ff.scrollIntoView({behavior:'smooth',block:'center'})}
+async function fd(id){if(!confirm('Hapus transaksi ini?'))return;const r=await api('finance',{act:'delete',id});if(r.error)alert('Gagal: '+r.error)}
+ff.onsubmit=async e=>{e.preventDefault();const b=$('#fs'),id=X.eid.value;b.disabled=true;
+ const r=await api('finance',{act:id?'update':'add',id,type:X.t.value,total:+X.a.value,ts:new Date(X.d.value+'T12:00:00').getTime(),note:X.n.value,cat:X.c.value,cur:X.m.value});
+ b.disabled=false;if(r.error)return alert('Gagal: '+r.error);fr0()};
+$('#fx').onclick=fr0;
+$('#fk').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;FC=b.dataset.c;document.querySelectorAll('#fk button').forEach(x=>x.classList.toggle('on',x==b));rf()};
+$('#fq').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;FT=b.dataset.f;document.querySelectorAll('#fq button').forEach(x=>x.classList.toggle('on',x==b));rf()};
+function fin(F){FN=F;rf()}
+function rr(){const w=OD.filter(o=>o.status=='menunggu pembayaran').length;$('#kp').textContent=w;$('#bo').textContent=w;$('#bo').hidden=!w;
+ $('#ro').innerHTML=OD.slice(0,5).map(o=>`<tr><td>${E(o.name||'-')}<br><small>${E(o.id)}</small></td><td>${rp(o.total)}</td><td>${sb(o.status)}</td></tr>`).join('')||'<tr><td>Belum ada order.</td></tr>';
+ $('#rf').innerHTML=FN.slice().sort((a,b)=>b.ts-a.ts).slice(0,5).map(f=>`<tr><td>${E(f.note||f.name||'-')}<br><small>${new Date(f.ts).toLocaleDateString('id-ID')}</small></td><td style="text-align:right">${amt(f)}</td></tr>`).join('')||'<tr><td>Belum ada transaksi.</td></tr>'}
+function rf(){const k=t=>new Date(t).toLocaleDateString('en-CA'),now=Date.now(),sm=a=>a.reduce((x,f)=>x+(+f.total||0),0),cu=c=>FN.filter(f=>(f.cur||'IDR')==c),kas=c=>sm(cu(c).filter(isin))-sm(cu(c).filter(f=>!isin(f))),fm2=(v,c)=>c=='USD'?usd(v):rp(v),
+ I=cu(FC).filter(isin),O=cu(FC).filter(f=>!isin(f)),r30=a=>sm(a.filter(f=>now-f.ts<30*864e5)),nm=FC=='USD'?'Dolar':'Rupiah',ki=kas('IDR'),ku=kas('USD');
+ const D=[...Array(14)].map((_,i)=>k(now-(13-i)*864e5)),vi=D.map(x=>sm(I.filter(f=>k(f.ts)==x))),vo=D.map(x=>sm(O.filter(f=>k(f.ts)==x))),mx=Math.max(...vi,...vo,1);
+ $('#fn').innerHTML=[['Kas Rupiah',rp(ki),ki<0?'#fca5a5':''],['Kas Dolar',usd(ku),ku<0?'#fca5a5':''],['Pemasukan 30 hari ('+nm+')',fm2(r30(I),FC),'#86efac'],['Pengeluaran 30 hari ('+nm+')',fm2(r30(O),FC),'#fca5a5']].map(([l,v,c])=>`<div class="card stat"><b${c?` style="color:${c}"`:''}>${v}</b>${l}</div>`).join('')+`<div class="card stat"><b>${FN.length}</b>Transaksi</div>`;
+ $('#ks').innerHTML=rp(ki)+`<small style="display:block;font-size:15px;font-weight:400">${usd(ku)}</small>`;
+ $('#fg').innerHTML=D.map((x,i)=>{const bar=(v,o,c)=>{const h=v/mx*140;return`<rect x="${i*50+o}" y="${170-h}" width="17" height="${h}" rx="4" fill="${c}"/>`+(v?`<text x="${i*50+o+8}" y="${164-h}" fill="${c}" font-size="9" text-anchor="middle">${FC=='USD'?Math.round(v):Math.round(v/1000)+'k'}</text>`:'')};return bar(vi[i],7,'#8b5cf6')+bar(vo[i],26,'#f87171')+`<text x="${i*50+25}" y="190" fill="#aaa" font-size="11" text-anchor="middle">${x.slice(5)}</text>`}).join('');
+ const L=FN.filter(f=>FT=='all'||(FT=='in')==isin(f)).sort((a,b)=>b.ts-a.ts).slice(0,100);
+ $('#fr').innerHTML='<tr><th>Tanggal</th><th>Jenis</th><th>Keterangan</th><th>Kas</th><th>Jumlah</th><th></th></tr>'+(L.map(f=>`<tr><td>${new Date(f.ts).toLocaleDateString('id-ID')}</td><td><span class="bd ${isin(f)?'in':'out'}">${isin(f)?'Pemasukan':'Pengeluaran'}</span></td><td>${f.orderId?'Donasi · '+E(f.name||'-'):E(f.note||f.name||'-')}${f.orderId?`<br><small>Order ${E(f.orderId)}</small>`:''}</td><td>${f.cur=='USD'?'Dolar':'Rupiah'}${f.cat?`<br><small>${E(f.cat)}</small>`:''}</td><td>${amt(f)}</td><td style="white-space:nowrap"><a href="#" onclick="fe('${E(f.id)}');return false">ubah</a> · <a href="#" onclick="fd('${E(f.id)}');return false">hapus</a></td></tr>`).join('')||'<tr><td colspan="6">Belum ada transaksi. Tambahkan lewat formulir di atas.</td></tr>');
+ rr()}
 const pk=(id,p)=>fv(p,{id}),bn=id=>{const r=prompt('Alasan ban?');if(r)fv('ban',{id,reason:r})};
 async function fv(path,p={}){const o=$('#po');o.textContent='Memuat...';const t=await auth.currentUser.getIdToken();let j;
  try{j=await(await fetch('/.netlify/functions/fivem?path='+path+'&'+new URLSearchParams(p),{headers:{Authorization:'Bearer '+t}})).json()}catch{return o.textContent='Gagal: tidak bisa menghubungi fungsi FiveM.'}
